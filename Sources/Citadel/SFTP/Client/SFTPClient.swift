@@ -419,6 +419,42 @@ public final class SFTPClient: Sendable {
         return realpath.path
     }
 
+    /// Set file attributes (permissions, times, etc.) on a file or directory.
+    ///
+    /// - Parameters:
+    ///   - path: Path to the file or directory
+    ///   - attributes: Attributes to set (permissions, modification time, etc.)
+    /// - Throws: SFTPError if the operation fails
+    ///
+    /// ## Example
+    /// ```swift
+    /// // Change file permissions to 0755
+    /// try await sftp.setAttributes(
+    ///     at: "script.sh",
+    ///     attributes: .init(permissions: 0o755)
+    /// )
+    ///
+    /// // Change modification time
+    /// try await sftp.setAttributes(
+    ///     at: "file.txt",
+    ///     attributes: .init(modificationTime: Date().timeIntervalSince1970)
+    /// )
+    /// ```
+    public func setAttributes(
+        at path: String,
+        attributes: SFTPFileAttributes
+    ) async throws {
+        self.logger.info("SFTP requesting set attributes at '\(path)'")
+
+        let _ = try await sendRequest(.setstat(.init(
+            requestId: allocateRequestId(),
+            path: path,
+            attributes: attributes
+        )))
+
+        self.logger.debug("SFTP set attributes at \(path)")
+    }
+
 }
 
 extension SSHClient {

@@ -35,6 +35,7 @@ enum SFTPRequest: CustomDebugStringConvertible, Sendable {
     case remove(SFTPMessage.Remove)
     case rmdir(SFTPMessage.RmDir)
     case rename(SFTPMessage.Rename)
+    case setstat(SFTPMessage.SetStat)
 
     var requestId: UInt32 {
         get {
@@ -64,6 +65,8 @@ enum SFTPRequest: CustomDebugStringConvertible, Sendable {
             case .rmdir(let message):
                 return message.requestId
             case .rename(let message):
+                return message.requestId
+            case .setstat(let message):
                 return message.requestId
             }
         }
@@ -97,6 +100,8 @@ enum SFTPRequest: CustomDebugStringConvertible, Sendable {
             return .rmdir(message)
         case .rename(let message):
             return .rename(message)
+        case .setstat(let message):
+            return .setstat(message)
         }
     }
     
@@ -115,6 +120,7 @@ enum SFTPRequest: CustomDebugStringConvertible, Sendable {
         case .remove(let message): return message.debugDescription
         case .rmdir(let message): return message.debugDescription
         case .rename(let message): return message.debugDescription
+        case .setstat(let message): return message.debugDescription
         }
     }
 }
